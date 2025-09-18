@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "LeetCode Auto Typer (BG debugger)",
+  "version": "4.0.0",
+  "description": "Types/pastes into the LeetCode Monaco editor using Chrome DevTools Protocol. Keeps running even if the popup closes.",
+  "action": { "default_popup": "popup.html", "default_title": "LeetCode Auto Typer" },
+  "permissions": ["activeTab", "scripting", "storage", "debugger"],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://*.leetcode.com/*",
+    "https://leetcode.cn/*",
+    "https://*.leetcode.cn/*"
+  ],
+  "background": { "service_worker": "bg.js", "type": "module" }
+}

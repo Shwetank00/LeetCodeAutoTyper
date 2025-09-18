@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>LeetCode Auto Typer</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 12px; width: 380px; }
+    textarea { width: 100%; height: 160px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .row { display: flex; gap: 10px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+    label { font-size: 12px; color: #333; white-space: nowrap; }
+    input[type="number"] { width: 90px; }
+    button { padding: 6px 10px; cursor: pointer; }
+    .muted { color: #666; font-size: 12px; margin-top: 6px; }
+    .ok { color: #0a7; }
+    .err { color: #c00; }
+  </style>
+</head>
+<body>
+  <h3>LeetCode Auto Typer</h3>
+
+  <label for="code">Paste your code:</label>
+  <textarea id="code" placeholder="// paste code here"></textarea>
+
+  <div class="row">
+    <label for="delay">Delay per char (ms):</label>
+    <input id="delay" type="number" min="0" step="5" value="12" />
+    <label><input id="instant" type="checkbox" /> Instant insert</label>
+  </div>
+
+  <div class="row">
+    <label><input id="jumpTop" type="checkbox" checked /> Jump caret to top-left</label>
+    <label title="Sends real keystrokes via CDP; fixes odd characters in Edge."><input id="edgeMode" type="checkbox" /> Edge keystroke mode</label>
+    <label title="Converts “smart” punctuation to plain ASCII before typing."><input id="sanitize" type="checkbox" /> Sanitize punctuation</label>
+  </div>
+
+  <div class="row">
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+  </div>
+
+  <div id="status" class="muted"></div>
+  <p class="muted">You can close this popup—the typer keeps running.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
